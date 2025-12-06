@@ -1,0 +1,14 @@
+<h1>All Dogs</h1>
+<a href="/dogs/new">➕ Add New Dog</a>
+<ul>
+  <% dogs.forEach(dog => { %>
+    <li>
+      <strong><%= dog.name %></strong> - <%= dog.breed %> - Age: <%= dog.age %> - Adopted: <%= dog.isAdopted ? "Yes" : "No" %>
+      | <a href="/dogs/<%= dog._id %>">Show</a>
+      | <a href="/dogs/<%= dog._id %>/edit">Edit</a>
+      <form action="/dogs/<%= dog._id %>?_method=DELETE" method="POST" style="display:inline;">
+        <button type="submit">Delete</button>
+      </form>
+    </li>
+  <% }) %>
+</ul>
